@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Flutter Web Firebase Notifications</title>
+
+  <!-- Flutter Web base href -->
+  <base href="/" />
+
+  <!-- Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#0175C2">
+
+  <!-- iOS meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Flutter Web">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <!-- ================= FIREBASE WEB SDKs ================= -->
+  <!-- REQUIRED for Firebase Web Notifications -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js"></script>
+
+  <!-- ================= FIREBASE INITIALIZATION ================= -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkLy-1i2J-x7LYF9Nxe718P0i_qHDhZ7s",
+      authDomain: "ecommerce-50fcd.firebaseapp.com",
+      projectId: "ecommerce-50fcd",
+      storageBucket: "ecommerce-50fcd.firebasestorage.app",
+      messagingSenderId: "542999047624",
+      appId: "1:542999047624:web:27eaecacc13f1618cae4fd"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Initialize Messaging
+    const messaging = firebase.messaging();
+
+    // Set VAPID key for web push notifications
+    messaging.usePublicVapidKey('YOUR_PUBLIC_VAPID_KEY_HERE');
+  </script>
+
+  <!-- ================= SERVICE WORKER REGISTRATION ================= -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker
+          .register('/firebase-messaging-sw.js')
+          .then(function (registration) {
+            console.log(
+              'Firebase Service Worker registered with scope:',
+              registration.scope
+            );
+          })
+          .catch(function (error) {
+            console.error(
+              'Firebase Service Worker registration failed:',
+              error
+            );
+          });
+      });
+    }
+  </script>
+
+</head>
+
+<body>
+
+  <!-- Flutter app bootstrap -->
+  <script src="flutter_bootstrap.js" async></script>
+
+</body>
+</html>
