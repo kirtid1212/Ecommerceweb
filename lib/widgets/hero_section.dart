@@ -67,7 +67,7 @@ class HeroSection extends StatelessWidget {
           ),
           // Decorative flowers
           Positioned(
-            left: 80,
+            left: 50,
             bottom: 40,
             child: Image.network(
               'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=150&h=150&fit=crop',

@@ -27,42 +27,33 @@ class _CategoryCardState extends State<CategoryCard> {
         child: Column(
           children: [
             /// Decorative icon
-            Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.accent, width: 2),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.energy_savings_leaf_outlined,
-                size: 28,
-                color: AppColors.textDark,
-              ),
-            ),
+            // Container(
+            //   width: 100,
+            //   height: 100,
+            //   decoration: BoxDecoration(
+            //     border: Border.all(color: AppColors.accent, width: 2),
+            //     shape: BoxShape.circle,
+            //   ),
+            //   child: const Icon(
+            //     Icons.energy_savings_leaf_outlined,
+            //     size: 28,
+            //     color: AppColors.textDark,
+            //   ),
+            // ),
 
-            const SizedBox(height: 15),
+           // const SizedBox(height: 15),
 
             /// Category name
-            Text(
-              widget.category.name,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1,
-                height: 1.3,
-              ),
-            ),
+           
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             /// Subtitle
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.textDark),
-              ),
+              // decoration: BoxDecoration(
+              //   border: Border.all(color: AppColors.textDark),
+              // ),
               child: Text(
                 widget.category.subtitle ?? '',
                 style: GoogleFonts.poppins(
@@ -73,7 +64,7 @@ class _CategoryCardState extends State<CategoryCard> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
 
             /// Category Image (SAFE)
             Container(
@@ -96,25 +87,20 @@ class _CategoryCardState extends State<CategoryCard> {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
+            const SizedBox(height:10),
+             Text(
+              widget.category.name,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.poppins(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 1,
+                height: 1.3,
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

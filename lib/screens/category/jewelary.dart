@@ -1,14 +1,35 @@
-import 'package:eco/Services/catalog_api_service.dart';
-import 'package:eco/models/product.dart' as model;
-import 'package:eco/constants/app_colors.dart';
-import 'package:eco/screens/product_details.dart';
-import 'package:eco/widgets/custom_app_bar.dart';
-import 'package:eco/widgets/product_card.dart';
+import 'package:eco/screens/Home/featured_collection_section.dart';
+import 'package:eco/screens/Home/new_arrival.dart';
+import 'package:eco/screens/Home/slider.dart';
+import 'package:eco/managers/cart_manager.dart';
+import 'package:eco/managers/wishlist_manager.dart';
+import 'package:eco/Services/token_storage.dart';
+import 'package:eco/screens/Profile/help_center.dart';
+import 'package:eco/screens/Profile/track_order.dart';
+import 'package:eco/screens/shop_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:eco/utils/nav_utils.dart';
-import 'package:eco/widgets/shared_drawer.dart';
+import '../../constants/app_colors.dart';
+import '../../data/dummy_data.dart';
+import '../../utils/nav_utils.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/hero_section.dart';
+import '../../widgets/category_card.dart';
+import '../../widgets/shared_drawer.dart';
 import '../../widgets/floating_cart_button.dart';
+import '../../screens/footer.dart';
+import '../../models/category.dart' as model;
+import '../../models/product.dart' as model;
+import '../../Services/catalog_api_service.dart';
+import '../../widgets/login.dart' as login;
+import '../../widgets/signup.dart' as signup;
+import '../../screens/profile_screen.dart';
+import '../../screens/wishlist_screen.dart';
+import '../../screens/notifications_screen.dart';
+import '../../screens/buy/orderplacedscreen.dart';
+import '../../screens/card_screen.dart';
+import '../../screens/product_details.dart';
+import '../../widgets/product_card.dart';
 
 class JewelleryScreen extends StatefulWidget {
   final String? categoryId;
@@ -112,46 +133,46 @@ class _JewelleryScreenState extends State<JewelleryScreen> {
             ),
           ),
 
-          // Hero Banner
-          SliverToBoxAdapter(
-            child: Container(
-              height: 300,
-              margin: const EdgeInsets.symmetric(horizontal: 40),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.primary, AppColors.accent],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'JEWELLERY',
-                      style: GoogleFonts.playfairDisplay(
-                        fontSize: 56,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        letterSpacing: 4,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'EXQUISITE HANDCRAFTED PIECES',
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        color: Colors.white70,
-                        letterSpacing: 2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          // // Hero Banner
+          // SliverToBoxAdapter(
+          //   child: Container(
+          //     height: 300,
+          //     margin: const EdgeInsets.symmetric(horizontal: 40),
+          //     decoration: BoxDecoration(
+          //       gradient: LinearGradient(
+          //         colors: [AppColors.primary, AppColors.accent],
+          //         begin: Alignment.topLeft,
+          //         end: Alignment.bottomRight,
+          //       ),
+          //       borderRadius: BorderRadius.circular(15),
+          //     ),
+          //     child: Center(
+          //       child: Column(
+          //         mainAxisAlignment: MainAxisAlignment.center,
+          //         children: [
+          //           Text(
+          //             'JEWELLERY',
+          //             style: GoogleFonts.playfairDisplay(
+          //               fontSize: 56,
+          //               fontWeight: FontWeight.w700,
+          //               color: Colors.white,
+          //               letterSpacing: 4,
+          //             ),
+          //           ),
+          //           const SizedBox(height: 10),
+          //           Text(
+          //             'EXQUISITE HANDCRAFTED PIECES',
+          //             style: GoogleFonts.poppins(
+          //               fontSize: 16,
+          //               color: Colors.white70,
+          //               letterSpacing: 2,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //   ),
+          // ),
 
           const SliverToBoxAdapter(child: SizedBox(height: 40)),
 

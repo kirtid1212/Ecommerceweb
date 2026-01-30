@@ -127,46 +127,46 @@ class _KurtisScreenState extends State<KurtisScreen> {
             ),
           ),
 
-          // Hero Banner
-          SliverToBoxAdapter(
-            child: Container(
-              height: 300,
-              margin: const EdgeInsets.symmetric(horizontal: 40),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.primary, AppColors.accent],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'KURTIS',
-                      style: GoogleFonts.playfairDisplay(
-                        fontSize: 56,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        letterSpacing: 4,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'CHIC AND COMFORTABLE EVERYDAY WEAR',
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        color: Colors.white70,
-                        letterSpacing: 2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          // // Hero Banner
+          // SliverToBoxAdapter(
+          //   child: Container(
+          //     height: 300,
+          //     margin: const EdgeInsets.symmetric(horizontal: 40),
+          //     decoration: BoxDecoration(
+          //       gradient: LinearGradient(
+          //         colors: [AppColors.primary, AppColors.accent],
+          //         begin: Alignment.topLeft,
+          //         end: Alignment.bottomRight,
+          //       ),
+          //       borderRadius: BorderRadius.circular(15),
+          //     ),
+          //     child: Center(
+          //       child: Column(
+          //         mainAxisAlignment: MainAxisAlignment.center,
+          //         children: [
+          //           Text(
+          //             'KURTIS',
+          //             style: GoogleFonts.playfairDisplay(
+          //               fontSize: 56,
+          //               fontWeight: FontWeight.w700,
+          //               color: Colors.white,
+          //               letterSpacing: 4,
+          //             ),
+          //           ),
+          //           const SizedBox(height: 10),
+          //           Text(
+          //             'CHIC AND COMFORTABLE EVERYDAY WEAR',
+          //             style: GoogleFonts.poppins(
+          //               fontSize: 16,
+          //               color: Colors.white70,
+          //               letterSpacing: 2,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //   ),
+          // ),
 
           const SliverToBoxAdapter(child: SizedBox(height: 40)),
 

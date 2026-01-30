@@ -40,9 +40,11 @@ class Product {
   final bool? isTrending;
   final List<String> images;
   final List<String>? sizes;
-  final List<String>? colors; 
-  final String? imageUrl; 
+  final List<String>? colors;
+  final String? imageUrl;
   final List<Variant>? variants;
+  final List<double>? ratings;
+  final String? address;
 
   Product({
     required this.id,
@@ -60,6 +62,8 @@ class Product {
     this.colors,
     this.imageUrl,
     this.variants,
+    this.ratings,
+    this.address,
   });
 
   
@@ -92,6 +96,8 @@ String get effectiveImageUrl {
     List<String>? colors,
     String? imageUrl,
     List<Variant>? variants,
+    List<double>? ratings,
+    String? address,
   }) {
     return Product(
       id: id,
@@ -109,6 +115,8 @@ String get effectiveImageUrl {
       colors: colors ?? this.colors,
       imageUrl: imageUrl ?? this.imageUrl,
       variants: variants ?? this.variants,
+      ratings: ratings ?? this.ratings,
+      address: address ?? this.address,
     );
   }
 
@@ -130,6 +138,8 @@ String get effectiveImageUrl {
       variants: (json['variants'] as List?)
           ?.map((e) => Variant.fromJson(e as Map<String, dynamic>))
           .toList(),
+      ratings: (json['ratings'] as List?)?.map((e) => (e as num).toDouble()).toList(),
+      address: json['address'],
     );
   }
 

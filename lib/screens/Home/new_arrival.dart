@@ -30,18 +30,21 @@ class NewArrivalsSection extends StatelessWidget {
               Text(
                 'New Arrivals',
                 style: GoogleFonts.playfairDisplay(
-                  fontSize: isDesktop ? 42 : 32,
-                  fontWeight: FontWeight.w400,
-                ),
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textLight,
+                        letterSpacing: 1,
+                      ),
               ),
               const SizedBox(height: 10),
               Text(
                 'LATEST TRENDS IN ETHNIC WEAR',
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  letterSpacing: 2,
-                  color: AppColors.textLight,
-                ),
+                style: GoogleFonts.playfairDisplay(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textLight,
+                        letterSpacing: 1,
+                      ),
               ),
             ],
           ),
@@ -64,8 +67,8 @@ class NewArrivalsSection extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
           childAspectRatio: 0.65,
-          crossAxisSpacing: 20,
-          mainAxisSpacing: 20,
+          crossAxisSpacing: 24,
+          mainAxisSpacing: 32,
         ),
         itemBuilder: (context, index) {
           return InkWell(
